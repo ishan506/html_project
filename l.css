@@ -1,0 +1,42 @@
+html{
+   scroll-behavior: smooth;
+}
+ body{
+    margin:0;
+    background-color: blue;
+ 
+
+ }
+
+ .header ,footer{
+    font-size:50px;
+    text-align: center;
+    background-color:red;
+    text-transform: capitalize;
+ }main{
+      display: block;
+         justify-content: center;
+
+ }
+ .p1,.p2,.p3{
+    width:250px;
+height:250px;
+    border-radius: 50%;
+    border:5px double black;
+    
+ }
+ .hh a{
+    font-weight:500px;
+    font-size:3rem;
+ 
+ }
+.hh {
+      display: flex;
+      justify-content:space-around;
+      gap: 50px; 
+      background-color: aliceblue;
+   }
+ 
+
+
+    

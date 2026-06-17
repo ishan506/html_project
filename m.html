@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Notes App</title>
+</head>
+<body>
+
+  <h1>My Notes</h1>
+<textarea id="noteInput" placeholder="Write your note here..."></textarea>
+  <!-- Your HTML code here -->
+
+  <script>
+    let notes = [];
+
+    window.onload = function () {
+      let savedNotes = localStorage.getItem("notes");
+
+      if (savedNotes == null) {
+         alert("Please write something");
+        notes = JSON.parse(savedNotes);
+      }
+    };
+  </script>
+
+</body>
+</html>

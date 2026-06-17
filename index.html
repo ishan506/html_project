@@ -1,0 +1,314 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tracking Sanitizer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #f4f7fb;
+      color: #222; 
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #1e3a8a;
+    }
+
+    p.top-text {
+      text-align: center;
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    .section {
+      margin-bottom: 35px;
+      padding: 20px;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      background: #fafafa;
+    }
+
+    .section h2 {
+      margin-top: 0;
+      color: #111827;
+    }
+
+    textarea,
+    input[type="text"],
+    input[type="file"] {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      margin-bottom: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+    }
+
+    button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #2563eb;
+      color: white;
+      font-size: 15px;
+      margin-right: 10px;
+      margin-top: 8px;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .output-box {
+      background: #eef4ff;
+      border: 1px solid #bfdbfe;
+      padding: 14px;
+      border-radius: 10px;
+      margin-top: 12px;
+      word-break: break-word;
+    }
+
+    .small {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .success {
+      color: green;
+      font-weight: bold;
+    }
+
+    .danger {
+      color: #b91c1c;
+      font-weight: bold;
+    }
+
+    img.preview {
+      max-width: 250px;
+      margin-top: 15px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      display: none;
+    }
+
+    a.download-link {
+      display: inline-block;
+      margin-top: 15px;
+      text-decoration: none;
+      background: #16a34a;
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: 10px;
+    }
+
+    a.download-link:hover {
+      background: #15803d;
+    }
+
+    ul {
+      padding-left: 18px;
+    }
+
+    code {
+      background: #e5e7eb;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Tracking Sanitizer</h1>
+    <p class="top-text">
+      Clean tracking links and remove hidden image metadata before sharing.
+    </p>
+
+    <!-- URL Sanitizer -->
+    <div class="section">
+      <h2>1. URL Tracking Remover</h2>
+      <p class="small">
+        Paste a URL. This tool removes common tracking parameters like
+        <code>utm_source</code>, <code>utm_medium</code>, <code>fbclid</code>, <code>gclid</code>.
+      </p>
+
+      <textarea id="urlInput" rows="4" placeholder="Paste your URL here..."></textarea>
+      <button onclick="sanitizeURL()">Clean URL</button>
+      <button onclick="copyURL()">Copy Clean URL</button>
+
+      <div id="urlResult" class="output-box">Clean URL will appear here...</div>
+    </div>
+
+    <!-- File Sanitizer -->
+    <div class="section">
+      <h2>2. Image Metadata Sanitizer</h2>
+      <p class="small">
+        Upload an image. The app redraws it on a canvas and lets you download a fresh copy.
+        This usually removes hidden metadata like EXIF from JPEG/PNG images.
+      </p>
+
+      <input type="file" id="imageInput" accept="image/*" />
+      <button onclick="sanitizeImage()">Sanitize Image</button>
+
+      <div id="imageStatus" class="output-box">No image processed yet.</div>
+      <img id="previewImage" class="preview" alt="Preview" />
+      <br />
+      <a id="downloadLink" class="download-link" style="display:none;" download="sanitized-image.png">
+        Download Sanitized Image
+      </a>
+    </div>
+
+    <!-- Project explanation -->
+    <div class="section">
+      <h2>How this works</h2>
+      <ul>
+        <li><b>URL cleaning:</b> removes tracking query parameters from shared links.</li>
+        <li><b>Image sanitizing:</b> redraws the image in the browser using canvas, then exports a clean copy.</li>
+        <li><b>Privacy-first:</b> everything runs in your browser for this demo.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    const trackingParams = [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_term",
+      "utm_content",
+      "utm_id",
+      "gclid",
+      "fbclid",
+      "yclid",
+      "mc_cid",
+      "mc_eid",
+      "ref",
+      "ref_src",
+      "igshid"
+    ];
+
+    function sanitizeURL() {
+      const input = document.getElementById("urlInput").value.trim();
+      const resultBox = document.getElementById("urlResult");
+
+      if (!input) {
+        resultBox.innerHTML = "<span class='danger'>Please paste a URL first.</span>";
+        return;
+      }
+
+      try {
+        const url = new URL(input);
+
+        trackingParams.forEach(param => {
+          url.searchParams.delete(param);
+        });
+
+        resultBox.innerHTML = `
+          <span class="success">Tracking removed successfully.</span><br><br>
+          <b>Clean URL:</b><br>${url.toString()}
+        `;
+      } catch (error) {
+        resultBox.innerHTML = "<span class='danger'>Invalid URL. Please enter a correct link.</span>";
+      }
+    }
+
+    function copyURL() {
+      const resultBox = document.getElementById("urlResult").innerText;
+
+      if (
+        resultBox.includes("Clean URL:") ||
+        resultBox.includes("Tracking removed successfully.")
+      ) {
+        const lines = resultBox.split("\n");
+        const cleanURL = lines[lines.length - 1];
+
+        navigator.clipboard.writeText(cleanURL)
+          .then(() => {
+            alert("Clean URL copied!");
+          })
+          .catch(() => {
+            alert("Copy failed.");
+          });
+      } else {
+        alert("No clean URL found to copy.");
+      }
+    }
+
+    function sanitizeImage() {
+      const fileInput = document.getElementById("imageInput");
+      const status = document.getElementById("imageStatus");
+      const preview = document.getElementById("previewImage");
+      const downloadLink = document.getElementById("downloadLink");
+//it is a list of selected.files
+      const file = fileInput.files[0];
+
+      if (!file) {
+        status.innerHTML = "<span class='danger'>Please choose an image first.</span>";
+        return;
+      }
+
+      if (!file.type.startsWith("image/")) {
+        status.innerHTML = "<span class='danger'>Only image files are supported in this demo.</span>";
+        return;
+      }
+
+      const reader = new FileReader();
+
+      reader.onload = function(event) {
+        const img = new Image();
+
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const ctx = canvas.getContext("2d");
+
+          canvas.width = img.width;
+          canvas.height = img.height;
+
+          ctx.drawImage(img, 0, 0);
+
+          // Exporting via canvas usually strips metadata
+          const cleanedDataURL = canvas.toDataURL("image/png");
+
+          preview.src = cleanedDataURL;
+          preview.style.display = "block";
+
+          downloadLink.href = cleanedDataURL;
+          downloadLink.style.display = "inline-block";
+
+          status.innerHTML = `
+            <span class="success">Image sanitized successfully.</span><br><br>
+            Original file: ${file.name}<br>
+            A fresh PNG copy is ready for download.
+          `;
+        };
+
+        img.onerror = function() {
+          status.innerHTML = "<span class='danger'>Could not process this image.</span>";
+        };
+// load image file data
+        img.src = event.target.result;
+      };
+
+      reader.readAsDataURL(file);
+    }
+  </script>
+</body>
+</html>

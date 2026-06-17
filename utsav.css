@@ -1,0 +1,124 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+  transition: all 0.3s ease;
+}
+
+/* Animated Background */
+body {
+  margin: 0;
+  background: linear-gradient(-45deg, #3b82f6, #9333ea, #06b6d4, #6366f1);
+  background-size: 400% 400%;
+  animation: bg 10s infinite;
+}
+
+@keyframes bg {
+  0% {background-position:0%}
+  50% {background-position:100%}
+  100% {background-position:0%}
+}
+
+/* Container */
+.container {
+  max-width: 850px;
+  margin: 50px auto;
+  padding: 25px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+}
+
+/* Heading */
+h1 {
+  text-align: center;
+  color: white;
+  text-shadow: 0 0 10px white;
+}
+
+/* Sections */
+.section {
+  margin-top: 25px;
+  padding: 20px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.2);
+}
+
+/* Hover lift */
+.section:hover {
+  transform: translateY(-6px);
+}
+
+/* Inputs */
+textarea, input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  margin-top: 10px;
+}
+
+/* Buttons */
+button {
+  padding: 10px 15px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg,#2563eb,#9333ea);
+  color: white;
+  cursor: pointer;
+}
+
+/* Button hover */
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px #2563eb;
+}
+
+/* Output */
+.output-box {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.3);
+}
+
+/* Success/Error */
+.success { color: #22c55e; }
+.danger { color: red; }
+
+/* Image */
+.preview {
+  max-width: 200px;
+  margin-top: 10px;
+  display: none;
+}
+
+/* Download */
+.download-link {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px;
+  background: green;
+  color: white;
+  border-radius: 10px;
+}
+
+/* Toast */
+#toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateY(20px);
+  color: white;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast-success { background: #16a34a; }
+.toast-error { background: #dc2626; }

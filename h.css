@@ -1,0 +1,23 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body{
+    font-size: 2rem;
+    font-family:"Roboto",sans-serif;    
+  ul{
+    padding: 0.5%;
+    text-align: right;
+      background-color: black;
+  }
+}
+li{
+
+    color: white;
+    margin-inline: 0.5%;
+    display: inline-block;
+
+}

@@ -1,0 +1,18 @@
+body{
+ margin: 0;
+    height: 100vh;
+    background: repeat-y right center url("is.jpeg"),no-repeat  linear-gradient(to left,blue ,red);
+    background-size: 20%,auto;
+}
+.h{
+    font-weight: 800;
+    font-size: 18rem;
+    text-align:center;
+    background-image: url("bg.jpeg");
+    background-size: 100px;
+    text-transform: capitalize;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color:  transparent;
+}
+ 

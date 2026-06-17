@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Team Contribution Analyzer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      margin: 0;
+      padding: 20px;
+      color: #222;
+    }
+
+    h1 {
+      text-align: center;
+      color: #1e3a8a;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin: 15px 0;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    input, select, button {
+      padding: 10px;
+      margin: 6px 0;
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .danger {
+      background: #dc2626;
+    }
+
+    .danger:hover {
+      background: #b91c1c;
+    }
+
+    .member-box {
+      border: 1px solid #ddd;
+      padding: 12px;
+      border-radius: 10px;
+      margin: 10px 0;
+      background: #f9fafb;
+    }
+
+    .bar-bg {
+      width: 100%;
+      background: #e5e7eb;
+      height: 18px;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .bar {
+      height: 100%;
+      background: #22c55e;
+      text-align: center;
+      color: white;
+      font-size: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      background: #1e3a8a;
+      color: white;
+    }
+
+    .small {
+      color: #555;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Team Contribution Analyzer</h1>
+
+    <div class="card">
+      <h2>Add Team Member</h2>
+      <input type="text" id="memberName" placeholder="Enter member name">
+      <button onclick="addMember()">Add Member</button>
+    </div>
+
+    <div class="card">
+      <h2>Add Contribution</h2>
+
+      <select id="memberSelect">
+        <option value="">Select Member</option>
+      </select>
+
+      <input type="text" id="taskName" placeholder="Enter task name">
+
+      <select id="taskType">
+        <option value="Coding">Coding</option>
+        <option value="Documentation">Documentation</option>
+        <option value="Research">Research</option>
+        <option value="UI Design">UI Design</option>
+        <option value="Testing">Testing</option>
+      </select>
+
+      <input type="number" id="hours" placeholder="Enter hours worked">
+
+      <input type="text" id="evidence" placeholder="Evidence link / GitHub link / Doc link">
+
+      <button onclick="addContribution()">Add Contribution</button>
+    </div>
+
+    <div class="card">
+      <h2>Contribution Dashboard</h2>
+      <div id="dashboard"></div>
+    </div>
+
+    <div class="card">
+      <h2>All Contribution Records</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Member</th>
+            <th>Task</th>
+            <th>Type</th>
+            <th>Hours</th>
+            <th>Score</th>
+            <th>Evidence</th>
+          </tr>
+        </thead>
+        <tbody id="recordsTable"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <button class="danger" onclick="clearData()">Clear All Data</button>
+    </div>
+  </div>
+
+  <script>
+    let members = JSON.parse(localStorage.getItem("members")) || [];
+    let contributions = JSON.parse(localStorage.getItem("contributions")) || [];
+
+    function saveData() {
+      localStorage.setItem("members", JSON.stringify(members));
+      localStorage.setItem("contributions", JSON.stringify(contributions));
+    }
+
+    function addMember() {
+      let name = document.getElementById("memberName").value.trim();
+
+      if (name === "") {
+        alert("Please enter member name");
+        return;
+      }
+
+      members.push(name);
+      saveData();
+
+      document.getElementById("memberName").value = "";
+
+      updateMemberSelect();
+      showDashboard();
+    }
+
+    function updateMemberSelect() {
+      let select = document.getElementById("memberSelect");
+      select.innerHTML = '<option value="">Select Member</option>';
+
+      members.forEach(function(member) {
+        let option = document.createElement("option");
+        option.value = member;
+        option.textContent = member;
+        select.appendChild(option);
+      });
+    }
+
+    function getTaskPoints(type) {
+      if (type === "Coding") return 5;
+      if (type === "UI Design") return 4;
+      if (type === "Testing") return 4;
+      if (type === "Documentation") return 3;
+      if (type === "Research") return 3;
+      return 1;
+    }
+
+    function addContribution() {
+      let member = document.getElementById("memberSelect").value;
+      let task = document.getElementById("taskName").value.trim();
+      let type = document.getElementById("taskType").value;
+      let hours = Number(document.getElementById("hours").value);
+      let evidence = document.getElementById("evidence").value.trim();
+
+      if (member === "" || task === "" || hours <= 0) {
+        alert("Please fill member, task and valid hours");
+        return;
+      }
+
+      let points = getTaskPoints(type);
+      let score = hours * points;
+
+      let contribution = {
+        member: member,
+        task: task,
+        type: type,
+        hours: hours,
+        score: score,
+        evidence: evidence
+      };
+
+      contributions.push(contribution);
+      saveData();
+
+      document.getElementById("taskName").value = "";
+      document.getElementById("hours").value = "";
+      document.getElementById("evidence").value = "";
+
+      showDashboard();
+      showRecords();
+    }
+
+    function showDashboard() {
+      let dashboard = document.getElementById("dashboard");
+      dashboard.innerHTML = "";
+
+      let totalScore = 0;
+
+      contributions.forEach(function(item) {
+        totalScore += item.score;
+      });
+
+      if (members.length === 0) {
+        dashboard.innerHTML = "<p>No team members added yet.</p>";
+        return;
+      }
+
+      members.forEach(function(member) {
+        let memberScore = 0;
+        let memberHours = 0;
+        let taskCount = 0;
+
+        contributions.forEach(function(item) {
+          if (item.member === member) {
+            memberScore += item.score;
+            memberHours += item.hours;
+            taskCount++;
+          }
+        });
+
+        let percentage = 0;
+
+        if (totalScore > 0) {
+          percentage = ((memberScore / totalScore) * 100).toFixed(1);
+        }
+
+        dashboard.innerHTML += `
+          <div class="member-box">
+            <h3>${member}</h3>
+            <p>Total Hours: ${memberHours}</p>
+            <p>Total Tasks: ${taskCount}</p>
+            <p>Total Score: ${memberScore}</p>
+            <p>Contribution: ${percentage}%</p>
+
+            <div class="bar-bg">
+              <div class="bar" style="width:${percentage}%">
+                ${percentage}%
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function showRecords() {
+      let table = document.getElementById("recordsTable");
+      table.innerHTML = "";
+
+      contributions.forEach(function(item) {
+        let evidenceText = item.evidence === "" ? "No proof" : item.evidence;
+
+        table.innerHTML += `
+          <tr>
+            <td>${item.member}</td>
+            <td>${item.task}</td>
+            <td>${item.type}</td>
+            <td>${item.hours}</td>
+            <td>${item.score}</td>
+            <td>${evidenceText}</td>
+          </tr>
+        `;
+      });
+    }
+
+    function clearData() {
+      let confirmDelete = confirm("Are you sure you want to delete all data?");
+
+      if (confirmDelete) {
+        members = [];
+        contributions = [];
+        saveData();
+        updateMemberSelect();
+        showDashboard();
+        showRecords();
+      }
+    }
+
+    updateMemberSelect();
+    showDashboard();
+    showRecords();
+  </script>
+
+</body>
+</html>

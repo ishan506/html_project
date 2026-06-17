@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tracking Sanitizer</title>
+  <link rel="stylesheet" href="utsav.css">
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Tracking Sanitizer</h1>
+
+  <div class="section">
+    <h2>URL Cleaner</h2>
+
+    <textarea id="urlInput" placeholder="Paste URL here..."></textarea>
+
+    <button onclick="sanitizeURL()">Clean URL</button>
+    <button onclick="copyURL()">Copy</button>
+
+    <div id="urlResult" class="output-box">
+      Result will appear here...
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Image Sanitizer</h2>
+
+    <input type="file" id="imageInput">
+    <button onclick="sanitizeImage()">Sanitize Image</button>
+
+    <div id="imageStatus" class="output-box">
+      No image processed
+    </div>
+
+    <img id="previewImage" class="preview">
+
+    <br>
+
+    <a id="downloadLink" class="download-link" style="display:none;" download="clean.png">
+      Download Image
+    </a>
+  </div>
+
+</div>
+
+<div id="toast"></div>
+
+<script src="utsav.js"></script>
+
+</body>
+</html>

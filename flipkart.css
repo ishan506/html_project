@@ -1,0 +1,269 @@
+* {
+     margin: 0%;
+     padding: 0%;
+     box-sizing: border-box;
+ }
+:root{
+    /*COLOR*/
+    --ARROWCOLOR: black;
+    --FIP-BGCOLOR:yellow;
+    --TRAVEL-BGCOLOR:rgb(211, 192, 192);
+    --SEARCH-INPUT-BORDER:blue;
+    --text-1:blue;
+    --login-items:black;
+    /*MARGIN*/
+        --BODY-MARGIN:6%;
+        --ARROW-MARGIN:1.1% 0% 0% 81%;
+        --ARROW-MARGIN-1: 1.1% 0% 0% 85%;
+        /*FONT*/
+--BODY-FONT-SIZE:98%
+/*PADDING*/
+--FLIPKART:1%
+}
+ body {
+     margin-left: var(--BODY-MARGIN);
+     margin-top: 2%;
+     font-size: var(--BODY-FONT-SIZE);
+     scroll-behavior: smooth;
+
+ }
+
+ .arrow {
+     margin: var(--ARROW-MARGIN);
+     width: 8px;
+     height: 8px;
+     border-right: 2px solid var(--ARROWCOLOR);
+     border-bottom: 2px solid var(--ARROWCOLOR);
+     position: absolute;
+     transform: rotate(45deg);
+     transition: transform 0.3s ease;
+ }
+.arrow__1 {
+     margin: var(--ARROW-MARGIN-1);
+     width: 8px;
+     height: 8px;
+     border-right: 2px solid var(--ARROWCOLOR);
+     border-bottom: 2px solid var(--ARROWCOLOR);
+     transform: rotate(45deg);
+     position: absolute;
+    transition: transform 0.3s ease;
+ }
+  .arrow:hover,.arrow__1:hover {
+      transform: rotate(220deg);
+  }
+
+ .flipkart {
+     display: flex;
+     width: 10%;
+     height: 1%;
+     padding-left: var(--FLIPKART);
+     /* border: 10px solid black; */
+     background-color: var(--FIP-BGCOLOR);
+     border-radius: 10%;
+ }
+.flipkart__img{
+    margin-top:13%;
+    margin-left: 9%;
+}
+.flipkart__text{
+    margin-top: 15%;
+}
+ .travel{
+     margin-left: 70%;
+
+     display: flex;
+     width: 102%;
+     padding: 12%;
+     /* border: 10px solid black; */
+     background-color:var(--TRAVEL-BGCOLOR) ;
+     border-radius: 10%;
+ }
+
+ .search input {
+     display: grid;
+     width: 80%;
+     height: 45px;
+     font-size: 108%;
+     border-radius: 10px;
+     border-color: var(--SEARCH-INPUT-BORDER);
+     padding-left: 5%;
+     margin-top: 2%;
+ }
+
+ .search__img {
+
+
+     position: absolute;
+ }
+ 
+ .text {
+     position: absolute;
+     margin: 0% 0% 0% 55%;
+ }
+
+ .location {
+     position: absolute;
+     margin: 0% 0% 0% 51.5%;
+
+ }
+
+ .text__1 {
+     position: absolute;
+     margin: 0% 0% 0% 62.8%;
+     color: var(--text-1);
+ }
+
+ .profile {
+     position: absolute;
+     margin: 0% 0% 0% 76%;
+ }
+
+ .cart {
+     position: absolute;
+     margin: 0% 0% 0% 86%;
+ }
+
+ .more {
+     position: absolute;
+     margin: 1.1% 0% 0% 82%;
+ }
+
+ .login {
+     position: absolute;
+     margin: 1.1% 0% 0% 78%;
+ }
+
+ .login__1 {
+
+     position: absolute;
+     margin: 4% 0% 0% 65%;
+ }
+
+ .cart_t {
+     position: absolute;
+     margin: 1.1% 0% 0% 88%;
+ }
+
+ .login-box {
+
+     position: relative;
+     display: inline;
+
+ }
+.my {
+     position: absolute;
+     margin: 6% 0% 0% 65%;
+     color: var(--login-items);
+     text-decoration: none;
+ }
+
+ .flipkart_plus {
+     position: absolute;
+     margin: 8% 0% 0% 65%;
+     color: var(--login-items);
+     text-decoration: none;
+ }
+
+ .order {
+     position: absolute;
+     margin: 10% 0% 0% 65%;
+     color: var(--login-items);
+     text-decoration: none;
+ }
+
+ .wishlist {
+     position: absolute;
+     margin: 12% 0% 0% 65%;
+     color: var(--login-items);
+     text-decoration: none;
+ }
+
+ .become {
+     position: absolute;
+     margin: 14% 0% 0% 65%;
+     color: var(--login-items);
+     text-decoration: none;
+ }
+
+ .rewards {
+     position: absolute;
+     margin: 16% 0% 0% 65%;
+     color: var(--login-items);
+     text-decoration: none;
+ }
+.login__1 ,:any-link{
+display: none;
+}
+ .arrow:hover .login__1,
+:any-link {
+    display: block;
+}
+.wrapper{
+    display: flex;
+    margin-top: 2%;
+    overflow: hidden;
+    animation: scroll 1s linear  backwards;
+}
+    @keyframes scroll{
+        from{transform :translateX(0%) ;}
+                 to {
+                     transform: translateX(-10%);
+                 }
+    }
+
+.big,.big1,.big3{
+ margin-right: 6%;
+}
+ @media screen and (max-width: 768px) {
+     .search input {
+         padding-left: 8%;
+     }
+
+     .h {
+         width: 20%;
+     }
+ }
+
+ @media screen and (max-width: 425px) {
+     .search input {
+         padding-left: 10%;
+     }
+
+     input {
+         text-size-adjust: 79%;
+     }
+
+     .h {
+         width: 25%;
+     }
+ }
+
+
+
+ @media screen and (max-width: 375px) {
+     .search input {
+         padding-left: 12%;
+     }
+
+     input {
+         text-size-adjust: 70%;
+     }
+
+     .h {
+         width: 28%;
+     }
+ }
+
+ @media screen and (max-width: 320px) {
+     .search input {
+         padding-left: 16%;
+     }
+
+     input {
+         text-size-adjust: 65%;
+     }
+
+     .h {
+         width: 30%;
+     }
+ }

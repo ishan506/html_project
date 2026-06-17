@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Input Local Storage</title>
+</head>
+<body>
+
+  <h1>Notes</h1>
+
+  <input type="text" id="noteInput" placeholder="Write hii here">
+
+  <script>
+    let input = document.getElementById("noteInput");
+
+    // Page open/refresh hote hi old data wapas input me show hoga
+    let savedNote = localStorage.getItem("note");
+
+    if (savedNote !== null) {
+      input.value = savedNote;
+    }
+
+    // Type karte hi data localStorage me save hoga
+    input.addEventListener("input", function () {
+      let note = input.value;
+
+      localStorage.setItem("note", note);
+    });
+  </script>
+
+</body>
+</html>

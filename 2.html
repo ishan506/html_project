@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Contribution Analyzer</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #222;
+    }
+
+    p {
+      text-align: center;
+      color: #555;
+    }
+
+    .form-box {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    input, select, button {
+      padding: 12px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .clear-btn {
+      background: #dc2626;
+      margin-top: 15px;
+      width: 100%;
+    }
+
+    .clear-btn:hover {
+      background: #b91c1c;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 25px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: center;
+    }
+
+    th {
+      background: #2563eb;
+      color: white;
+    }
+
+    .summary {
+      margin-top: 30px;
+    }
+
+    .member-card {
+      background: #f9fafb;
+      margin: 12px 0;
+      padding: 15px;
+      border-radius: 10px;
+      border-left: 6px solid #2563eb;
+    }
+
+    .bar {
+      height: 22px;
+      background: #ddd;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .fill {
+      height: 100%;
+      background: #22c55e;
+      text-align: right;
+      color: white;
+      padding-right: 8px;
+      line-height: 22px;
+      font-size: 14px;
+    }
+
+    a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    @media(max-width: 700px) {
+      .form-box {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Team Contribution Analyzer</h1>
+    <p>Track team work, calculate contribution score, and show fair project evaluation.</p>
+
+    <div class="form-box">
+      <input type="text" id="name" placeholder="Enter member name">
+
+      <select id="category">
+        <option value="">Select work type</option>
+        <option value="Coding">Coding</option>
+        <option value="Research">Research</option>
+        <option value="Documentation">Documentation</option>
+        <option value="UI Design">UI Design</option>
+        <option value="Testing">Testing</option>
+      </select>
+
+      <input type="number" id="hours" placeholder="Enter hours worked">
+
+      <input type="url" id="proof" placeholder="Enter proof link">
+
+      <button onclick="addWork()">Add Contribution</button>
+    </div>
+
+    <button class="clear-btn" onclick="clearData()">Clear All Data</button>
+
+    <h2>Work Logs</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Member</th>
+          <th>Work Type</th>
+          <th>Hours</th>
+          <th>Score</th>
+          <th>Proof</th>
+        </tr>
+      </thead>
+
+      <tbody id="workTable">
+      </tbody>
+    </table>
+
+    <div class="summary">
+      <h2>Contribution Summary</h2>
+      <div id="summaryBox"></div>
+    </div>
+  </div>
+
+  <script>
+    let workData = JSON.parse(localStorage.getItem("workData")) || [];
+
+    function getWeight(category) {
+      if (category === "Coding") {
+        return 2;
+      } 
+      else if (category === "UI Design") {
+        return 1.5;
+      } 
+      else if (category === "Testing") {
+        return 1.3;
+      } 
+      else if (category === "Documentation") {
+        return 1.2;
+      } 
+      else {
+        return 1;
+      }
+    }
+
+    function addWork() {
+      let name = document.getElementById("name").value;
+      let category = document.getElementById("category").value;
+      let hours = document.getElementById("hours").value;
+      let proof = document.getElementById("proof").value;
+
+      if (name === "" || category === "" || hours === "" || proof === "") {
+        alert("Please fill all fields");
+        return;
+      }
+
+      let score = hours * getWeight(category);
+
+      let work = {
+        name: name,
+        category: category,
+        hours: Number(hours),
+        proof: proof,
+        score: score
+      };
+
+      workData.push(work);
+
+      localStorage.setItem("workData", JSON.stringify(workData));
+
+      document.getElementById("name").value = "";
+      document.getElementById("category").value = "";
+      document.getElementById("hours").value = "";
+      document.getElementById("proof").value = "";
+
+      displayData();
+    }
+
+    function displayData() {
+      let table = document.getElementById("workTable");
+      let summaryBox = document.getElementById("summaryBox");
+
+      table.innerHTML = "";
+      summaryBox.innerHTML = "";
+
+      let totalScore = 0;
+      let memberScores = {};
+
+      for (let i = 0; i < workData.length; i++) {
+        let item = workData[i];
+
+        totalScore = totalScore + item.score;
+
+        if (memberScores[item.name]) {
+          memberScores[item.name] = memberScores[item.name] + item.score;
+        } else {
+          memberScores[item.name] = item.score;
+        }
+
+        table.innerHTML += `
+          <tr>
+            <td>${item.name}</td>
+            <td>${item.category}</td>
+            <td>${item.hours}</td>
+            <td>${item.score}</td>
+            <td><a href="${item.proof}" target="_blank">View Proof</a></td>
+          </tr>
+        `;
+      }
+
+      for (let member in memberScores) {
+        let percentage = 0;
+
+        if (totalScore > 0) {
+          percentage = (memberScores[member] / totalScore) * 100;
+        }
+
+        summaryBox.innerHTML += `
+          <div class="member-card">
+            <h3>${member}</h3>
+            <p>Score: ${memberScores[member].toFixed(1)}</p>
+            <p>Contribution: ${percentage.toFixed(1)}%</p>
+
+            <div class="bar">
+              <div class="fill" style="width:${percentage}%">
+                ${percentage.toFixed(1)}%
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function clearData() {
+      localStorage.removeItem("workData");
+      workData = [];
+      displayData();
+    }
+
+    displayData();
+  </script>
+
+</body>
+</html>

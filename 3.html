@@ -1,0 +1,278 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volatile Workspace</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #111827, #1f2937);
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    header h1 {
+      color: #111827;
+      font-size: 36px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #6b7280;
+    }
+
+    .warning {
+      background: #fff7ed;
+      border-left: 5px solid #f97316;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+    }
+
+    .warning h3 {
+      color: #c2410c;
+      margin-bottom: 8px;
+    }
+
+    .warning p {
+      color: #7c2d12;
+    }
+
+    textarea {
+      width: 100%;
+      height: 140px;
+      padding: 15px;
+      border: 2px solid #d1d5db;
+      border-radius: 12px;
+      font-size: 16px;
+      resize: none;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: #2563eb;
+    }
+
+    .buttons {
+      margin-top: 15px;
+      display: flex;
+      gap: 12px;
+    }
+
+    button {
+      border: none;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .add-btn {
+      background: #2563eb;
+      color: white;
+    }
+
+    .clear-btn {
+      background: #dc2626;
+      color: white;
+    }
+
+    button:hover {
+      opacity: 0.85;
+    }
+
+    .workspace {
+      margin-top: 30px;
+    }
+
+    .workspace h2 {
+      color: #111827;
+      margin-bottom: 15px;
+    }
+
+    .note-card {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      padding: 18px;
+      border-radius: 14px;
+      margin-bottom: 15px;
+    }
+
+    .note-card p {
+      color: #374151;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .note-card span {
+      display: block;
+      color: #6b7280;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .note-card button {
+      background: #ef4444;
+      color: white;
+      padding: 8px 14px;
+    }
+
+    .empty-message {
+      color: #6b7280;
+      text-align: center;
+      padding: 20px;
+      background: #f3f4f6;
+      border-radius: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px;
+      }
+
+      header h1 {
+        font-size: 28px;
+      }
+
+      .buttons {
+        flex-direction: column;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <header>
+      <h1>Volatile Workspace</h1>
+      <p>Temporary workspace for private notes</p>
+    </header>
+
+    <div class="warning">
+      <h3>Privacy Notice</h3>
+      <p>Your notes are stored temporarily in Session Storage.</p>
+    </div>
+
+    <textarea id="noteInput" placeholder="Write your note here..."></textarea>
+
+    <div class="buttons">
+      <button class="add-btn" onclick="addNote()">Add Note</button>
+      <button class="clear-btn" onclick="clearWorkspace()">Clear Workspace</button>
+    </div>
+
+    <div class="workspace">
+      <h2>Your Notes</h2>
+      <div id="notesContainer"></div>
+    </div>
+
+  </div>
+
+  <script>
+    let notes = [];
+
+    window.onload = function () {
+      let savedNotes =  localStorage.getItem("notes");
+
+      if (savedNotes !== null) {
+        notes = JSON.parse(savedNotes);
+      }
+
+      showNotes();
+    };
+
+    function addNote() {
+      let noteInput = document.getElementById("noteInput");
+      let noteText = noteInput.value.trim();
+
+      if (noteText === "") {
+        alert("Please write something first");
+        return;
+      }
+
+      let note = {
+        text: noteText,
+        time: new Date().toLocaleTimeString()
+      };
+
+      notes.push(note);
+
+      saveNotes();
+      showNotes();
+
+      noteInput.value = "";
+    }
+
+    function showNotes() {
+      let notesContainer = document.getElementById("notesContainer");
+
+      notesContainer.innerHTML = "";
+
+      if (notes.length === 0) {
+        notesContainer.innerHTML = '<p class="empty-message">No notes added yet.</p>';
+        return;
+      }
+
+      for (let i = 0; i < notes.length; i++) {
+        notesContainer.innerHTML += `
+          <div class="note-card">
+            <p>${notes[i].text}</p>
+            <span>Created at ${notes[i].time}</span>
+            <button onclick="deleteNote(${i})">Delete</button>
+          </div>
+        `;
+      }
+    }
+
+    function deleteNote(index) {
+      notes.splice(index, 1);
+
+      saveNotes();
+      showNotes();
+    }
+
+    function clearWorkspace() {
+      let confirmClear = confirm("Are you sure you want to clear all notes?");
+
+      if (confirmClear === true) {
+        notes = [];
+        sessionStorage.removeItem("notes");
+        showNotes();
+      }
+    }
+
+    function saveNotes() {
+      sessionStorage.setItem("notes", JSON.stringify(notes));
+    }
+  </script>
+
+</body>
+</html>

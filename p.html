@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Input Session Storage</title>
+</head>
+<body>
+
+ 
+
+  <input type="text" id="noteInput" placeholder="Write hii here">
+
+  <p id="showText"></p>
+
+  <script>
+    let input = document.getElementById("noteInput");
+   // let showText = document.getElementById("showText");
+
+    // Page open hote hi old data show hoga
+    let savedNote = localStorage.getItem("note");
+
+//when refresh so data in input
+
+  // if (savedNote !== null) {
+    //  input.value = savedNote;
+     // showText.innerText = savedNote;
+    //}
+
+    // Jab input me type karoge, tab save + show hoga
+    input.addEventListener("input", function () {
+      let note = input.value;
+
+      //showText.innerText = note;
+
+      localStorage.setItem("note", note);
+    });
+  </script>
+
+</body>
+</html>
